@@ -209,13 +209,10 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 //user 
 Route::middleware(['auth:sanctum', 'user'])->group(function () {
     require __DIR__ . '/api/package.php';
-
+    require __DIR__ . '/api/employees.php';
 
     // استرجاع كلمة المرور
     Route::post('resetPassword', [ForgotPasswordController::class, 'resetPassword']);
-    
-    // الموظفين
-    Route::apiResource('employees', EmployeeController::class)->except(['create']);
 
     // اضافة عيادة جديدة
     Route::get('/clinic_info', [UserClinicController::class, 'show']);
@@ -236,15 +233,6 @@ Route::middleware(['auth:sanctum', 'user'])->group(function () {
 
     //  اضافة تطعيمات العيادة
     Route::apiResource('clinic-vaccinations', ClinicVaccinationController::class);
-
-    //ملحقات الموظف
-    Route::apiResource('employee-attachments', EmployeeAttachmentController::class);
-
-    //اضافة الصلاحيات الأساسية للموظف
-    Route::apiResource('assign-employee-main-permissions', AddEmployeeMainPermissionController::class);
-
-    //اضافة الصلاحيات الفرعية للموظف
-    Route::apiResource('assign-employee-sub-permissions', AddEmployeeSubPermissionController::class);
 
     //اضافة إجراءات عيادة
     Route::apiResource('clinic-procedures', ClinicProcedureController::class);

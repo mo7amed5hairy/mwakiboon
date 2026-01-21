@@ -7,6 +7,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "dedoc/scramble": "^0.13.10",
         "google/apiclient": "*",
         "laravel/framework": "^12.0",
         "laravel/reverb": "^1.5",
@@ -27,7 +28,9 @@
         "psr-4": {
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/"
+            "Database\\Seeders\\": "database/seeders/",
+            "App\\Core\\": "app/Core/",
+            "App\\Modules\\": "app/Modules/"
         }
     },
     "autoload-dev": {
